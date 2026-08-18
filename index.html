@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENEM 2026 - Estudos Colaborativos</title>
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --text: #2d2d3f;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #8a7fff);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        header p {
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .countdown {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .countdown-item {
+            background: #f0efff;
+            padding: 1rem;
+            border-radius: 12px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .countdown-item span {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        input[type="text"], textarea, select {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.7rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .task-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        .task-item label {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .points-badge {
+            background: #fff0e6;
+            color: #e67e22;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f0efff;
+            color: var(--primary);
+        }
+
+        .materiais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .material-card {
+            background: #fafaff;
+            border-radius: 12px;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .material-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .material-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .material-card a:hover {
+            text-decoration: underline;
+        }
+
+        .redacao-textarea {
+            width: 100%;
+            min-height: 300px;
+            margin-bottom: 1rem;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+        }
+
+        .saved-redacao {
+            background: #fafafa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            white-space: pre-wrap;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #f8f8ff;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #edeaff;
+        }
+
+        .ranking-table {
+            margin-top: 1rem;
+        }
+
+        .ranking-table .top1 {
+            background: #fff3cd;
+            font-weight: bold;
+        }
+
+        .content-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-selector button {
+            background: #f0efff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .content-selector button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .topic-list a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .topic-list a:hover {
+            text-decoration: underline;
+        }
+
+        .content-display {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #fafaff;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .content-display h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .content-display p {
+            margin-bottom: 0.5rem;
+        }
+
+        .content-display a {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .quiz-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-selector button {
+            background: #f0efff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .quiz-selector button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #888;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎓 ENEM 2026</h1>
+        <p>Site de estudos colaborativos - você e seus amigos rumo à aprovação!</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" data-section="home">🏠 Início</button>
+        <button class="nav-btn" data-section="cronograma">📅 Cronograma</button>
+        <button class="nav-btn" data-section="conteudos">📖 Conteúdos</button>
+        <button class="nav-btn" data-section="materiais">🔗 Materiais</button>
+        <button class="nav-btn" data-section="simulados">📝 Simulados</button>
+        <button class="nav-btn" data-section="redacao">✍️ Redação</button>
+        <button class="nav-btn" data-section="ranking">🏆 Ranking</button>
+    </nav>
+
+    <main>
+        <!-- HOME -->
+        <section id="home" class="active">
+            <div class="card">
+                <h2>⏳ Contagem regressiva para o ENEM 2026</h2>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item"><span id="dias">0</span> Dias</div>
+                    <div class="countdown-item"><span id="horas">0</span> Horas</div>
+                    <div class="countdown-item"><span id="minutos">0</span> Min</div>
+                    <div class="countdown-item"><span id="segundos">0</span> Seg</div>
+                </div>
+                <p style="text-align:center; color:#888;">Data estimada: 01/11/2026 (ajuste conforme edital)</p>
+            </div>
+
+            <div class="card">
+                <h2>👤 Seu nome</h2>
+                <div class="input-group">
+                    <input type="text" id="nomeUsuario" placeholder="Digite seu nome para pontuar">
+                    <button onclick="salvarNome()">Salvar</button>
+                </div>
+                <p>Pontos atuais: <strong id="pontosAtuais">0</strong></p>
+            </div>
+
+            <div class="card">
+                <h2>📋 Tarefas de estudo (marque para ganhar pontos)</h2>
+                <div id="listaTarefas"></div>
+            </div>
+        </section>
+
+        <!-- CRONOGRAMA -->
+        <section id="cronograma">
+            <div class="card">
+                <h2>📅 Cronograma semanal sugerido</h2>
+                <table>
+                    <thead>
+                        <tr><th>Dia</th><th>Área</th><th>Conteúdo</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Segunda</td><td>Matemática</td><td>Funções e Gráficos</td></tr>
+                        <tr><td>Terça</td><td>Linguagens</td><td>Interpretação de texto</td></tr>
+                        <tr><td>Quarta</td><td>Ciências Humanas</td><td>História do Brasil</td></tr>
+                        <tr><td>Quinta</td><td>Ciências da Natureza</td><td>Física: Cinemática</td></tr>
+                        <tr><td>Sexta</td><td>Redação</td><td>Produção de texto dissertativo</td></tr>
+                        <tr><td>Sábado</td><td>Simulado</td><td>Prova anterior do ENEM</td></tr>
+                        <tr><td>Domingo</td><td>Revisão</td><td>Revisar erros e descansar</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CONTEÚDOS PARA LEITURA -->
+        <section id="conteudos">
+            <div class="card">
+                <h2>📖 Conteúdos para leitura</h2>
+                <p>Escolha uma matéria e depois um tópico. O resumo aparece na hora!</p>
+                <div class="content-selector" id="contentSelector">
+                    <button class="active" data-materia="matematica">➗ Matemática</button>
+                    <button data-materia="linguagens">📚 Linguagens</button>
+                    <button data-materia="humanas">🌍 Humanas</button>
+                    <button data-materia="natureza">🔬 Natureza</button>
+                </div>
+                <div id="topicListContainer"></div>
+                <div id="contentDisplay" class="content-display"></div>
+            </div>
+        </section>
+
+        <!-- MATERIAIS (LINKS DIRETOS) -->
+        <section id="materiais">
+            <div class="card">
+                <h2>🔗 Materiais e links diretos</h2>
+                <div class="materiais-grid">
+                    <div class="material-card">
+                        <h3>📖 Linguagens</h3>
+                        <a href="https://www.portugues.com.br" target="_blank">Português.com</a>
+                        <a href="https://www.todamateria.com.br/literatura/" target="_blank">Literatura - Toda Matéria</a>
+                        <a href="https://www.youtube.com/@ProfessorNoslen" target="_blank">Canal Professor Noslen (YouTube)</a>
+                        <a href="https://www.normaculta.com.br" target="_blank">Norma Culta</a>
+                    </div>
+                    <div class="material-card">
+                        <h3>➗ Matemática</h3>
+                        <a href="https://www.khanacademy.org" target="_blank">Khan Academy</a>
+                        <a href="https://www.matematicabasica.net" target="_blank">Matemática Básica</a>
+                        <a href="https://www.youtube.com/@MatematicaRio" target="_blank">Canal Matemática Rio</a>
+                        <a href="https://brasilescola.uol.com.br/matematica" target="_blank">Brasil Escola - Matemática</a>
+                    </div>
+                    <div class="material-card">
+                        <h3>🌍 Humanas</h3>
+                        <a href="https://www.historiadomundo.com.br" target="_blank">História do Mundo</a>
+                        <a href="https://www.geografiaopinativa.com.br" target="_blank">Geografia Opinativa</a>
+                        <a href="https://www.youtube.com/@CanalNerdologia" target="_blank">Nerdologia (História/Ciências)</a>
+                        <a href="https://brasilescola.uol.com.br/historia" target="_blank">Brasil Escola - História</a>
+                    </div>
+                    <div class="material-card">
+                        <h3>🔬 Natureza</h3>
+                        <a href="https://www.biologianet.com" target="_blank">Biologia Net</a>
+                        <a href="https://www.sofisica.com.br" target="_blank">Só Física</a>
+                        <a href="https://www.manualdaquimica.com" target="_blank">Manual da Química</a>
+                        <a href="https://www.youtube.com/@CanalCienciaTodoDia" target="_blank">Canal Ciência Todo Dia</a>
+                    </div>
+                </div>
+                <p style="margin-top:1rem;">💡 <em>Você pode adicionar mais links conforme a necessidade do grupo.</em></p>
+            </div>
+        </section>
+
+        <!-- SIMULADOS -->
+        <section id="simulados">
+            <div class="card">
+                <h2>📝 Simulados por matéria</h2>
+                <p>Escolha a matéria e faça um simulado de 5 questões.</p>
+                <div class="quiz-selector" id="quizSelector">
+                    <button class="active" data-quiz="matematica">➗ Matemática</button>
+                    <button data-quiz="linguagens">📚 Linguagens</button>
+                    <button data-quiz="humanas">🌍 Humanas</button>
+                    <button data-quiz="natureza">🔬 Natureza</button>
+                </div>
+                <div id="quizContainer"></div>
+                <button id="btnProximo" onclick="proximaQuestao()" style="display:none; margin-top:1rem;">Próxima ➡️</button>
+                <button id="btnReiniciar" onclick="reiniciarQuiz()" style="display:none; margin-top:1rem; background:var(--secondary);">🔄 Refazer simulado</button>
+                <p id="resultadoQuiz" style="margin-top:1rem; font-weight:bold;"></p>
+            </div>
+        </section>
+
+        <!-- REDAÇÃO -->
+        <section id="redacao">
+            <div class="card">
+                <h2>✍️ Escreva sua redação</h2>
+                <textarea id="redacaoTexto" class="redacao-textarea" placeholder="Digite sua redação aqui..."></textarea>
+                <button onclick="salvarRedacao()">💾 Salvar redação</button>
+            </div>
+            <div class="card">
+                <h2>📂 Redações salvas</h2>
+                <div id="redacoesSalvas"></div>
+            </div>
+        </section>
+
+        <!-- RANKING -->
+        <section id="ranking">
+            <div class="card">
+                <h2>🏆 Ranking dos amigos</h2>
+                <div class="ranking-table" id="rankingTable"></div>
+                <button onclick="atualizarRanking()" style="margin-top:1rem;">🔄 Atualizar ranking</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Feito com 💜 para o ENEM 2026 • Bons estudos!
+    </footer>
+
+    <script>
+        // ============ NAVEGAÇÃO ============
+        const botoesNav = document.querySelectorAll('.nav-btn');
+        const secoes = document.querySelectorAll('section');
+
+        botoesNav.forEach(botao => {
+            botao.addEventListener('click', () => {
+                const secaoId = botao.dataset.section;
+                botoesNav.forEach(b => b.classList.remove('active'));
+                botao.classList.add('active');
+                secoes.forEach(s => s.classList.remove('active'));
+                document.getElementById(secaoId).classList.add('active');
+            });
+        });
+
+        // ============ CONTAGEM REGRESSIVA ============
+        const dataEnem = new Date('2026-11-01T00:00:00').getTime();
+
+        function atualizarCountdown() {
+            const agora = new Date().getTime();
+            const diferenca = dataEnem - agora;
+
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').textContent = dias;
+            document.getElementById('horas').textContent = horas;
+            document.getElementById('minutos').textContent = minutos;
+            document.getElementById('segundos').textContent = segundos;
+        }
+        setInterval(atualizarCountdown, 1000);
+        atualizarCountdown();
+
+        // ============ NOME E PONTOS ============
+        let nomeUsuario = localStorage.getItem('enem2026_nome') || '';
+        document.getElementById('nomeUsuario').value = nomeUsuario;
+
+        function salvarNome() {
+            const nome = document.getElementById('nomeUsuario').value.trim();
+            if (nome) {
+                nomeUsuario = nome;
+                localStorage.setItem('enem2026_nome', nome);
+                alert('Nome salvo! Agora suas tarefas pontuam no ranking.');
+                atualizarPontos();
+                atualizarRanking();
+            } else {
+                alert('Digite um nome válido.');
+            }
+        }
+
+        function obterPontosTarefas() {
+            const tarefas = JSON.parse(localStorage.getItem('enem2026_tarefas')) || [];
+            return tarefas.filter(t => t.concluida).reduce((total, t) => total + t.pontos, 0);
+        }
+
+        function obterPontosQuiz() {
+            return parseInt(localStorage.getItem('enem2026_quizPontos') || '0');
+        }
+
+        function atualizarPontos() {
+            const total = obterPontosTarefas() + obterPontosQuiz();
+            document.getElementById('pontosAtuais').textContent = total;
+            return total;
+        }
+
+        // ============ TAREFAS ============
+        const tarefasPadrao = [
+            { id: 't1', texto: 'Fazer 10 questões de Matemática', pontos: 10, concluida: false },
+            { id: 't2', texto: 'Escrever uma redação', pontos: 20, concluida: false },
+            { id: 't3', texto: 'Revisar um tema de História', pontos: 10, concluida: false },
+            { id: 't4', texto: 'Assistir a uma videoaula de Física', pontos: 10, concluida: false },
+            { id: 't5', texto: 'Ler um texto em inglês', pontos: 5, concluida: false }
+        ];
+
+        function carregarTarefas() {
+            let tarefas = JSON.parse(localStorage.getItem('enem2026_tarefas'));
+            if (!tarefas) {
+                tarefas = tarefasPadrao;
+                localStorage.setItem('enem2026_tarefas', JSON.stringify(tarefas));
+            }
+            return tarefas;
+        }
+
+        function renderizarTarefas() {
+            const tarefas = carregarTarefas();
+            const container = document.getElementById('listaTarefas');
+            container.innerHTML = '';
+            tarefas.forEach(tarefa => {
+                const div = document.createElement('div');
+                div.className = 'task-item';
+                div.innerHTML = `
+                    <input type="checkbox" ${tarefa.concluida ? 'checked' : ''} onchange="alternarTarefa('${tarefa.id}')">
+                    <label>${tarefa.texto}</label>
+                    <span class="points-badge">+${tarefa.pontos} pts</span>
+                `;
+                container.appendChild(div);
+            });
+            atualizarPontos();
+            atualizarRanking();
+        }
+
+        function alternarTarefa(id) {
+            const tarefas = carregarTarefas();
+            const tarefa = tarefas.find(t => t.id === id);
+            if (tarefa) {
+                tarefa.concluida = !tarefa.concluida;
+                localStorage.setItem('enem2026_tarefas', JSON.stringify(tarefas));
+                renderizarTarefas();
+            }
+        }
+
+        // ============ CONTEÚDOS ============
+        const conteudos = {
+            matematica: [
+                {
+                    titulo: 'Funções: definição e tipos',
+                    resumo: 'Função é uma relação entre dois conjuntos onde cada elemento do primeiro (domínio) tem um único correspondente no segundo (contradomínio). Os principais tipos são: função afim (f(x)=ax+b), quadrática (f(x)=ax²+bx+c), exponencial e logarítmica. Gráficos são essenciais para interpretação.',
+                    links: [
+                        { texto: 'Brasil Escola - Funções', url: 'https://brasilescola.uol.com.br/matematica/funcao.htm' },
+                        { texto: 'Toda Matéria - Funções', url: 'https://www.todamateria.com.br/funcoes/' }
+                    ]
+                },
+                {
+                    titulo: 'Geometria plana: áreas',
+                    resumo: 'Áreas das principais figuras: quadrado (l²), retângulo (b×h), triângulo (b×h/2), círculo (πr²). Fique atento às relações métricas e teorema de Pitágoras. O ENEM costuma cobrar aplicações práticas, como áreas de terrenos ou embalagens.',
+                    links: [
+                        { texto: 'Matemática Básica - Geometria', url: 'https://www.matematicabasica.net/geometria-plana/' }
+                    ]
+                },
+                {
+                    titulo: 'Estatística: média, mediana e moda',
+                    resumo: 'Média é a soma dos valores dividida pela quantidade. Mediana é o valor central quando os dados estão ordenados. Moda é o valor que mais aparece. Essas medidas são frequentemente cobradas em gráficos e tabelas no ENEM.',
+                    links: [
+                        { texto: 'Toda Matéria - Estatística', url: 'https://www.todamateria.com.br/estatistica/' }
+                    ]
+                },
+                {
+                    titulo: 'Probabilidade',
+                    resumo: 'Probabilidade é a razão entre casos favoráveis e casos possíveis. Fórmula: P(A) = n(A)/n(Ω). Eventos independentes e dependentes, probabilidade condicional e união de eventos são tópicos importantes.',
+                    links: [
+                        { texto: 'Brasil Escola - Probabilidade', url: 'https://brasilescola.uol.com.br/matematica/probabilidade.htm' }
+                    ]
+                },
+                {
+                    titulo: 'Porcentagem',
+                    resumo: 'Porcentagem é uma fração de denominador 100. Usada em descontos, acréscimos, juros simples e compostos. Dica: para calcular 20% de 200, faça 200 × 0,20 = 40. Aumentos e descontos sucessivos devem ser feitos multiplicando os fatores (ex: aumento de 10% e depois 20% = ×1,10 ×1,20).',
+                    links: [
+                        { texto: 'Matemática Básica - Porcentagem', url: 'https://www.matematicabasica.net/porcentagem/' }
+                    ]
+                }
+            ],
+            linguagens: [
+                {
+                    titulo: 'Interpretação de texto',
+                    resumo: 'A interpretação é a habilidade mais cobrada no ENEM. Envolve identificar ideia principal, inferir informações implícitas, reconhecer a intenção do autor e analisar recursos argumentativos. Pratique com textos variados, charges, tirinhas e artigos de opinião.',
+                    links: [
+                        { texto: 'Brasil Escola - Interpretação', url: 'https://brasilescola.uol.com.br/redacao/interpretacao-textual.htm' }
+                    ]
+                },
+                {
+                    titulo: 'Figuras de linguagem',
+                    resumo: 'São recursos que tornam a linguagem mais expressiva. Principais: metáfora, comparação, metonímia, hipérbole, eufemismo, ironia, antítese e paradoxo. O ENEM cobra principalmente identificação em textos literários e publicitários.',
+                    links: [
+                        { texto: 'Toda Matéria - Figuras de Linguagem', url: 'https://www.todamateria.com.br/figuras-de-linguagem/' }
+                    ]
+                },
+                {
+                    titulo: 'Funções da linguagem',
+                    resumo: 'São as finalidades da comunicação: emotiva (foco no emissor), conativa (foco no receptor), referencial (foco no contexto), poética (foco na mensagem), fática (foco no canal) e metalinguística (foco no código).',
+                    links: [
+                        { texto: 'Norma Culta - Funções da Linguagem', url: 'https://www.normaculta.com.br/funcoes-da-linguagem/' }
+                    ]
+                },
+                {
+                    titulo: 'Modernismo no Brasil',
+                    resumo: 'Movimento artístico e literário que começou com a Semana de Arte Moderna de 1922. Principais autores: Mário de Andrade, Oswald de Andrade, Manuel Bandeira, Carlos Drummond de Andrade e Cecília Meireles. Fases: 1ª geração (heroica), 2ª geração (romance regionalista), 3ª geração (experimental).',
+                    links: [
+                        { texto: 'Toda Matéria - Modernismo', url: 'https://www.todamateria.com.br/modernismo-no-brasil/' }
+                    ]
+                },
+                {
+                    titulo: 'Gramática: concordância',
+                    resumo: 'Concordância verbal: verbo concorda com o sujeito em número e pessoa. Concordância nominal: adjetivos concordam com substantivos. Cuidado com casos especiais como sujeito composto, verbos impessoais e expressões "é proibido", "é necessário".',
+                    links: [
+                        { texto: 'Brasil Escola - Concordância', url: 'https://brasilescola.uol.com.br/gramatica/concordancia-verbal.htm' }
+                    ]
+                }
+            ],
+            humanas: [
+                {
+                    titulo: 'História: Brasil Colônia',
+                    resumo: 'Período de 1500 a 1822. Economia baseada no pau-brasil, depois na cana-de-açúcar (Nordeste) e mineração (Minas Gerais). Sociedade escravocrata e patriarcal. Administração colonial com capitanias hereditárias e governo-geral. Invasões estrangeiras e ciclo do ouro.',
+                    links: [
+                        { texto: 'História do Mundo - Brasil Colônia', url: 'https://www.historiadomundo.com.br/idade-moderna/brasil-colonia.htm' }
+                    ]
+                },
+                {
+                    titulo: 'História: Era Vargas (1930-1945)',
+                    resumo: 'Getúlio Vargas assume após a Revolução de 1930. Período marcado por centralização do poder, leis trabalhistas (CLT), industrialização. Em 1937, instaura o Estado Novo (ditadura). Participação do Brasil na Segunda Guerra Mundial. Fim em 1945.',
+                    links: [
+                        { texto: 'Brasil Escola - Era Vargas', url: 'https://brasilescola.uol.com.br/historiab/era-vargas.htm' }
+                    ]
+                },
+                {
+                    titulo: 'Geografia: Globalização',
+                    resumo: 'Processo de integração econômica, cultural e tecnológica entre países. Características: expansão das multinacionais, fluxos de informação e capital, formação de blocos econômicos (Mercosul, UE). Pontos positivos e negativos: desigualdades e questões ambientais.',
+                    links: [
+                        { texto: 'Brasil Escola - Globalização', url: 'https://brasilescola.uol.com.br/geografia/globalizacao.htm' }
+                    ]
+                },
+                {
+                    titulo: 'Geografia: Urbanização',
+                    resumo: 'Crescimento das cidades e migração do campo para a cidade. No Brasil, acelerada a partir de 1950. Problemas urbanos: favelização, transporte, saneamento. Conceitos: hierarquia urbana, metrópoles, conurbação, segregação socioespacial.',
+                    links: [
+                        { texto: 'Toda Matéria - Urbanização', url: 'https://www.todamateria.com.br/urbanizacao/' }
+                    ]
+                },
+                {
+                    titulo: 'Filosofia: Iluminismo',
+                    resumo: 'Movimento intelectual do século XVIII que defendia a razão, liberdade, igualdade e crítica ao absolutismo. Principais pensadores: John Locke, Voltaire, Montesquieu, Rousseau. Influenciou a Revolução Francesa e a independência das Américas.',
+                    links: [
+                        { texto: 'Brasil Escola - Iluminismo', url: 'https://brasilescola.uol.com.br/historiag/iluminismo.htm' }
+                    ]
+                }
+            ],
+            natureza: [
+                {
+                    titulo: 'Biologia: Ecologia',
+                    resumo: 'Estudo das relações entre os seres vivos e o ambiente. Cadeias alimentares, teias, níveis tróficos, ciclos biogeoquímicos (carbono, nitrogênio), biomas brasileiros e impactos ambientais. O ENEM cobra muito interpretação de gráficos ecológicos.',
+                    links: [
+                        { texto: 'Biologia Net - Ecologia', url: 'https://www.biologianet.com/ecologia' }
+                    ]
+                },
+                {
+                    titulo: 'Biologia: Genética',
+                    resumo: 'Leis de Mendel, hereditariedade, genes dominantes e recessivos, probabilidade genética. Conceitos de DNA, RNA, cromossomos. Biotecnologia: transgênicos, clonagem, terapia gênica.',
+                    links: [
+                        { texto: 'Toda Matéria - Genética', url: 'https://www.todamateria.com.br/genetica/' }
+                    ]
+                },
+                {
+                    titulo: 'Física: Cinemática',
+                    resumo: 'Estudo do movimento sem se preocupar com as causas. Conceitos: velocidade média, aceleração, movimento uniforme (MU) e uniformemente variado (MUV). Equações: v = v0 + at, s = s0 + v0t + at²/2. Gráficos de posição e velocidade.',
+                    links: [
+                        { texto: 'Só Física - Cinemática', url: 'https://www.sofisica.com.br/conteudos/Mecanica/Cinematica/' }
+                    ]
+                },
+                {
+                    titulo: 'Química: Tabela periódica',
+                    resumo: 'Organização dos elementos por número atômico. Propriedades periódicas: raio atômico, eletronegatividade, energia de ionização. Grupos (famílias) e períodos. Metais, não metais e gases nobres.',
+                    links: [
+                        { texto: 'Manual da Química - Tabela Periódica', url: 'https://www.manualdaquimica.com/quimica-geral/tabela-periodica.htm' }
+                    ]
+                },
+                {
+                    titulo: 'Química: Estequiometria',
+                    resumo: 'Cálculo das quantidades de reagentes e produtos em reações químicas. Baseia-se na lei de conservação das massas (Lavoisier) e proporções fixas (Proust). Passo a passo: balancear a equação, converter para mols, usar regra de três.',
+                    links: [
+                        { texto: 'Brasil Escola - Estequiometria', url: 'https://brasilescola.uol.com.br/quimica/estequiometria.htm' }
+                    ]
+                }
+            ]
+        };
+
+        function renderTopicList(materia) {
+            const topicos = conteudos[materia];
+            const container = document.getElementById('topicListContainer');
+            let html = '<ul class="topic-list">';
+            topicos.forEach((topico, index) => {
+                html += `<li><a onclick="mostrarConteudo('${materia}', ${index})">${topico.titulo}</a></li>`;
+            });
+            html += '</ul>';
+            container.innerHTML = html;
+            document.getElementById('contentDisplay').innerHTML = '';
+        }
+
+        function mostrarConteudo(materia, index) {
+            const topico = conteudos[materia][index];
+            const display = document.getElementById('contentDisplay');
+            let html = `<h3>${topico.titulo}</h3><p>${topico.resumo}</p>`;
+            if (topico.links && topico.links.length > 0) {
+                html += '<p><strong>Links para aprofundar:</strong></p><ul>';
+                topico.links.forEach(link => {
+                    html += `<li><a href="${link.url}" target="_blank">${link.texto}</a></li>`;
+                });
+                html += '</ul>';
+            }
+            display.innerHTML = html;
+        }
+
+        // Configurar botões de matérias dos conteúdos
+        const contentButtons = document.querySelectorAll('#contentSelector button');
+        contentButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                contentButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const materia = btn.dataset.materia;
+                renderTopicList(materia);
+            });
+        });
+
+        // Inicializar com matemática
+        renderTopicList('matematica');
+
+        // ============ SIMULADOS POR MATÉRIA ============
+        const simulados = {
+            matematica: [
+                { pergunta: 'Qual é a raiz quadrada de 144?', opcoes: ['10', '12', '14', '16'], correta: 1 },
+                { pergunta: 'Se f(x) = 2x + 3, qual é o valor de f(5)?', opcoes: ['10', '13', '15', '8'], correta: 1 },
+                { pergunta: 'Qual é a área de um triângulo de base 10 cm e altura 5 cm?', opcoes: ['25 cm²', '50 cm²', '15 cm²', '30 cm²'], correta: 0 },
+                { pergunta: '30% de 200 é:', opcoes: ['50', '60', '70', '40'], correta: 1 },
+                { pergunta: 'A média aritmética dos números 5, 10, 15 e 20 é:', opcoes: ['12', '12,5', '15', '10'], correta: 1 }
+            ],
+            linguagens: [
+                { pergunta: 'Qual é a figura de linguagem presente em "seus olhos são como estrelas"?', opcoes: ['Metáfora', 'Comparação', 'Hipérbole', 'Metonímia'], correta: 1 },
+                { pergunta: 'A função da linguagem centrada no emissor é:', opcoes: ['Emotiva', 'Conativa', 'Referencial', 'Fática'], correta: 0 },
+                { pergunta: 'Quem é o autor de "Dom Casmurro"?', opcoes: ['Machado de Assis', 'José de Alencar', 'Clarice Lispector', 'Carlos Drummond'], correta: 0 },
+                { pergunta: 'O Modernismo no Brasil teve início com:', opcoes: ['Semana de Arte Moderna de 1922', 'Revolução de 1930', 'Abolição da Escravatura', 'Proclamação da República'], correta: 0 },
+                { pergunta: 'Na frase "O diretor disse que ele mesmo resolveria", a palavra "mesmo" é:', opcoes: ['Pronome', 'Advérbio', 'Substantivo', 'Adjetivo'], correta: 1 }
+            ],
+            humanas: [
+                { pergunta: 'Quem foi o primeiro presidente do Brasil?', opcoes: ['Deodoro da Fonseca', 'Getúlio Vargas', 'Juscelino Kubitschek', 'Washington Luís'], correta: 0 },
+                { pergunta: 'A Revolução Industrial começou em qual país?', opcoes: ['França', 'Inglaterra', 'Alemanha', 'EUA'], correta: 1 },
+                { pergunta: 'Qual é a capital da Austrália?', opcoes: ['Sydney', 'Melbourne', 'Canberra', 'Perth'], correta: 2 },
+                { pergunta: 'O que significa "conurbação"?', opcoes: ['Crescimento desordenado das cidades', 'União física de áreas urbanas de municípios vizinhos', 'Migração do campo para a cidade', 'Formação de metrópoles'], correta: 1 },
+                { pergunta: 'O Iluminismo defendia principalmente:', opcoes: ['O poder absoluto dos reis', 'A razão e a liberdade', 'A supremacia da Igreja', 'O retorno ao feudalismo'], correta: 1 }
+            ],
+            natureza: [
+                { pergunta: 'Qual é a fórmula da água?', opcoes: ['CO2', 'H2O', 'O2', 'NaCl'], correta: 1 },
+                { pergunta: 'Qual organela é responsável pela respiração celular?', opcoes: ['Ribossomo', 'Mitocôndria', 'Complexo de Golgi', 'Lisossomo'], correta: 1 },
+                { pergunta: 'A velocidade média de um carro que percorre 300 km em 3 horas é:', opcoes: ['50 km/h', '100 km/h', '150 km/h', '200 km/h'], correta: 1 },
+                { pergunta: 'O elemento químico com número atômico 6 é:', opcoes: ['Oxigênio', 'Carbono', 'Nitrogênio', 'Hidrogênio'], correta: 1 },
+                { pergunta: 'Na reação de combustão do metano (CH4 + 2O2 → CO2 + 2H2O), quantos mols de O2 são necessários para queimar 1 mol de CH4?', opcoes: ['1', '2', '3', '4'], correta: 1 }
+            ]
+        };
+
+        let quizMateriaAtual = 'matematica';
+        let questaoAtual = 0;
+        let pontuacaoQuiz = 0;
+        let respostaSelecionada = null;
+
+        function renderizarQuestao() {
+            const container = document.getElementById('quizContainer');
+            const questoes = simulados[quizMateriaAtual];
+            const questao = questoes[questaoAtual];
+            container.innerHTML = `
+                <h3>Questão ${questaoAtual + 1} de ${questoes.length} (${quizMateriaAtual})</h3>
+                <p>${questao.pergunta}</p>
+                ${questao.opcoes.map((op, idx) => `
+                    <div class="quiz-option" data-index="${idx}" onclick="selecionarOpcao(${idx})">
+                        ${op}
+                    </div>
+                `).join('')}
+            `;
+            document.getElementById('btnProximo').style.display = 'block';
+            document.getElementById('btnReiniciar').style.display = 'none';
+            document.getElementById('resultadoQuiz').textContent = '';
+            respostaSelecionada = null;
+        }
+
+        function selecionarOpcao(index) {
+            respostaSelecionada = index;
+            const opcoes = document.querySelectorAll('.quiz-option');
+            opcoes.forEach((op, i) => {
+                if (i === index) op.classList.add('selected');
+                else op.classList.remove('selected');
+            });
+        }
+
+        function proximaQuestao() {
+            if (respostaSelecionada === null) {
+                alert('Selecione uma alternativa!');
+                return;
+            }
+            if (respostaSelecionada === simulados[quizMateriaAtual][questaoAtual].correta) {
+                pontuacaoQuiz += 20;
+            }
+            questaoAtual++;
+            if (questaoAtual < simulados[quizMateriaAtual].length) {
+                renderizarQuestao();
+            } else {
+                finalizarQuiz();
+            }
+        }
+
+        function finalizarQuiz() {
+            document.getElementById('quizContainer').innerHTML = `<h3>🎉 Simulado de ${quizMateriaAtual} concluído!</h3><p>Você acertou ${pontuacaoQuiz / 20} de ${simulados[quizMateriaAtual].length} questões e ganhou ${pontuacaoQuiz} pontos.</p>`;
+            document.getElementById('btnProximo').style.display = 'none';
+            document.getElementById('btnReiniciar').style.display = 'inline-block';
+            document.getElementById('resultadoQuiz').textContent = `Pontuação: ${pontuacaoQuiz} pontos`;
+            localStorage.setItem('enem2026_quizPontos', pontuacaoQuiz);
+            atualizarPontos();
+            atualizarRanking();
+        }
+
+        function reiniciarQuiz() {
+            questaoAtual = 0;
+            pontuacaoQuiz = 0;
+            respostaSelecionada = null;
+            renderizarQuestao();
+            atualizarPontos();
+        }
+
+        // Configurar botões de seleção de matéria do simulado
+        const quizButtons = document.querySelectorAll('#quizSelector button');
+        quizButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                quizButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                quizMateriaAtual = btn.dataset.quiz;
+                questaoAtual = 0;
+                pontuacaoQuiz = 0;
+                respostaSelecionada = null;
+                renderizarQuestao();
+            });
+        });
+
+        // ============ REDAÇÃO ============
+        function salvarRedacao() {
+            const texto = document.getElementById('redacaoTexto').value.trim();
+            if (texto) {
+                const redacoes = JSON.parse(localStorage.getItem('enem2026_redacoes')) || [];
+                redacoes.push({ data: new Date().toLocaleString(), texto });
+                localStorage.setItem('enem2026_redacoes', JSON.stringify(redacoes));
+                document.getElementById('redacaoTexto').value = '';
+                renderizarRedacoes();
+                alert('Redação salva!');
+            } else {
+                alert('Escreva algo antes de salvar.');
+            }
+        }
+
+        function renderizarRedacoes() {
+            const redacoes = JSON.parse(localStorage.getItem('enem2026_redacoes')) || [];
+            const container = document.getElementById('redacoesSalvas');
+            container.innerHTML = redacoes.map((r, i) => `
+                <div class="saved-redacao">
+                    <small>${r.data}</small>
+                    <p>${r.texto}</p>
+                    <button onclick="excluirRedacao(${i})" style="background:var(--secondary); margin-top:0.5rem;">Excluir</button>
+                </div>
+            `).join('');
+        }
+
+        function excluirRedacao(index) {
+            const redacoes = JSON.parse(localStorage.getItem('enem2026_redacoes')) || [];
+            redacoes.splice(index, 1);
+            localStorage.setItem('enem2026_redacoes', JSON.stringify(redacoes));
+            renderizarRedacoes();
+        }
+
+        // ============ RANKING ============
+        function atualizarRanking() {
+            if (!nomeUsuario) return;
+            const pontos = obterPontosTarefas() + obterPontosQuiz();
+            let ranking = JSON.parse(localStorage.getItem('enem2026_ranking')) || [];
+            const indice = ranking.findIndex(u => u.nome === nomeUsuario);
+            if (indice >= 0) {
+                ranking[indice].pontos = pontos;
+            } else {
+                ranking.push({ nome: nomeUsuario, pontos });
+            }
+            ranking.sort((a, b) => b.pontos - a.pontos);
+            localStorage.setItem('enem2026_ranking', JSON.stringify(ranking));
+            renderizarRanking();
+        }
+
+        function renderizarRanking() {
+            const ranking = JSON.parse(localStorage.getItem('enem2026_ranking')) || [];
+            const container = document.getElementById('rankingTable');
+            if (ranking.length === 0) {
+                container.innerHTML = '<p>Nenhum participante ainda. Salve seu nome para aparecer aqui!</p>';
+                return;
+            }
+            container.innerHTML = `
+                <table>
+                    <thead><tr><th>Posição</th><th>Nome</th><th>Pontos</th></tr></thead>
+                    <tbody>
+                        ${ranking.map((u, i) => `
+                            <tr class="${i === 0 ? 'top1' : ''}">
+                                <td>${i + 1}º</td>
+                                <td>${u.nome}</td>
+                                <td>${u.pontos}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // ============ INICIALIZAÇÃO ============
+        renderizarTarefas();
+        renderizarRedacoes();
+        renderizarQuestao();
+        atualizarPontos();
+        atualizarRanking();
+    </script>
+</body>
+</html>
